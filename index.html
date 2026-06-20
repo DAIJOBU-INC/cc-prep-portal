@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Claude Code研修 じゅんびポータル</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 16'%3E%3Crect width='15' height='16' fill='%23d97757'/%3E%3Cg fill='%23DE886D'%3E%3Crect x='2' y='6' width='11' height='7'/%3E%3Crect x='0' y='9' width='2' height='2'/%3E%3Crect x='13' y='9' width='2' height='2'/%3E%3Crect x='3' y='13' width='1' height='2'/%3E%3Crect x='5' y='13' width='1' height='2'/%3E%3Crect x='9' y='13' width='1' height='2'/%3E%3Crect x='11' y='13' width='1' height='2'/%3E%3C/g%3E%3Crect x='4' y='8' width='1' height='2' fill='%23000'/%3E%3Crect x='10' y='8' width='1' height='2' fill='%23000'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pampas:#f4f3ee; --paper:#ffffff;
+    --orange:#d97757; --orange-lt:#e89372; --crail:#c15f3c; --orange-tint:#fbeee8;
+    --ink:#1f1f1f; --cloudy:#b1ada1; --gray:#4a4a4a; --line:#e7e3da;
+    --green:#3e9c6d; --green-tint:#eaf6ef;
+    --grad-orange:linear-gradient(135deg,#e89372 0%,#d97757 45%,#c15f3c 100%);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;color:var(--ink);
+    font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;font-weight:500;
+    line-height:1.75;padding:22px 18px 70px;background-color:var(--pampas);
+    background-image:linear-gradient(rgba(193,95,60,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(193,95,60,.045) 1px,transparent 1px);
+    background-size:22px 22px;}
+  .wrap{max-width:780px;margin:0 auto;}
+  .pixel{font-family:"DotGothic16",monospace;}
+  svg{image-rendering:pixelated;shape-rendering:crispEdges;display:block;}
+  .pcard{background:var(--paper);border:1px solid var(--line);
+    border-radius:16px;box-shadow:0 4px 20px rgba(31,31,31,.05);}
+  header{display:flex;gap:16px;align-items:flex-start;margin-bottom:10px;position:relative;}
+  header .mascot{flex:0 0 auto;line-height:0;}
+  header .mascot svg{overflow:visible;}
+  .mascot.hop{animation:clawd-hop .55s ease;}
+  @keyframes clawd-hop{0%{transform:translateY(0)}28%{transform:translateY(-12px)}52%{transform:translateY(0) scale(1.07,.93)}70%{transform:scale(1)}100%{transform:translateY(0)}}
+  .head-main{flex:1;min-width:0;}
+  header .eyebrow{font-size:12px;font-weight:800;letter-spacing:.18em;color:var(--orange);margin:2px 0 0;}
+  header h1{font-weight:900;font-size:27px;margin:3px 0 0;color:var(--ink);letter-spacing:.5px;line-height:1.25;}
+  header h1 .u{background:linear-gradient(transparent 62%,var(--orange-tint) 62%);padding:0 .1em;}
+  .bubble{position:relative;display:inline-block;margin-top:13px;background:#fff;border:2px solid var(--orange);
+    border-radius:12px;box-shadow:0 3px 0 var(--orange-tint);padding:9px 14px;font-size:13px;font-weight:700;color:var(--gray);max-width:100%;}
+  .bubble:before{content:"";position:absolute;left:-11px;top:13px;width:0;height:0;border:6px solid transparent;border-right-color:var(--orange);}
+  .bubble.say{animation:say .25s;}
+  @keyframes say{0%{transform:scale(.94);opacity:.5}100%{transform:scale(1);opacity:1}}
+  .mute{position:absolute;top:0;right:0;padding:7px 11px;font-size:15px;border:2px solid var(--line);
+    border-radius:10px;background:#fff;cursor:pointer;line-height:1;color:var(--gray);}
+  .mute:active{transform:translateY(1px);}
+  .banner{margin:13px 0;padding:12px 15px;font-size:13px;border-radius:12px;}
+  .banner.how{background:var(--orange-tint);border:1px solid #f0d9cd;color:var(--crail);font-weight:600;}
+  .banner.how b{color:var(--crail);font-weight:800;}
+  .banner.notice{background:#fff;border:1px dashed var(--cloudy);color:var(--gray);font-size:12px;}
+  .banner.notice b{color:var(--crail);}
+  .banner.resume{background:var(--green-tint);border:1px solid #c5e6d3;color:#2c6b48;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+  .banner.resume b{color:#226b43;}
+  .resume-btns{display:flex;gap:7px;flex:none;}
+  .resume-btns button{font-family:inherit;font-weight:800;font-size:12px;padding:6px 12px;border:1px solid #bcdcc9;
+    border-radius:8px;background:#fff;color:#2c6b48;cursor:pointer;}
+  .resume-btns button:hover{background:#f1faf4;}
+  .steps{display:flex;gap:8px;margin:16px 0 12px;}
+  .steps .s{position:relative;flex:1;text-align:center;padding:11px 4px;font-size:14px;font-weight:800;background:#fff;
+    border:1px solid var(--line);border-radius:12px;color:var(--cloudy);cursor:pointer;transition:.12s;}
+  .steps .s:hover{border-color:var(--orange-lt);color:var(--gray);}
+  .steps .s.active{background:var(--orange);color:#fff;border-color:var(--orange);box-shadow:0 6px 16px rgba(217,119,87,.32);}
+  .steps .s.done{background:var(--orange-tint);color:var(--crail);border-color:#f0d9cd;}
+  .steps .s.done::after{content:'\2713';position:absolute;top:-7px;right:-6px;background:var(--green);color:#fff;
+    font-size:11px;font-weight:800;width:20px;height:20px;line-height:20px;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.18);}
+  .steps .s small{display:block;font-size:9px;letter-spacing:1.5px;color:inherit;opacity:.85;}
+  .xp{display:flex;align-items:center;gap:11px;padding:11px 15px;margin:0 0 18px;}
+  .xp-label{font-size:12px;color:var(--crail);white-space:nowrap;font-weight:700;}
+  .xp-track{flex:1;height:14px;background:#ece7dd;border-radius:99px;overflow:hidden;}
+  .xp-fill{height:100%;width:0;background:var(--grad-orange);border-radius:99px;transition:width .5s cubic-bezier(.4,0,.2,1);}
+  .xp-num{font-size:12px;color:var(--crail);white-space:nowrap;font-weight:800;}
+  .panel{display:none;padding:22px;margin-bottom:18px;}
+  .panel.active{display:block;animation:fade .25s;}
+  @keyframes fade{0%{opacity:0;transform:translateY(4px)}100%{opacity:1;transform:none}}
+  .panel h2{font-size:18px;font-weight:900;margin:0 0 6px;color:var(--ink);}
+  .panel .lead{color:var(--gray);font-size:13px;margin:0 0 16px;}
+  .sect-title{font-size:13px;font-weight:800;margin:20px 0 10px;color:var(--crail);letter-spacing:.02em;
+    border-bottom:2px solid var(--orange-tint);padding-bottom:6px;}
+  .sect-title:first-of-type{margin-top:4px;}
+
+  /* ===== STAGE1 カリキュラム ===== */
+  .curr{display:flex;flex-direction:column;gap:10px;}
+  .cu{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;}
+  .cu summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:13px 15px;font-weight:800;color:var(--ink);font-size:14px;}
+  .cu summary::-webkit-details-marker{display:none;}
+  .cu summary .no{flex:none;width:30px;height:30px;border-radius:8px;background:var(--orange-tint);color:var(--crail);
+    font-family:"DotGothic16",monospace;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:800;}
+  .cu summary .arr{margin-left:auto;color:var(--orange);font-size:12px;transition:transform .15s;flex:none;}
+  .cu[open] summary .arr{transform:rotate(90deg);}
+  .cu[open] summary{background:var(--orange-tint);}
+  .cu .body{padding:4px 16px 15px;font-size:13px;color:var(--gray);border-top:1px solid var(--line);}
+  .cu .body .kv{margin:9px 0 0;}
+  .cu .body .k{font-weight:800;color:var(--crail);font-size:12px;}
+  .promise{margin:2px 0 0;padding:0;list-style:none;}
+  .promise li{position:relative;padding:7px 0 7px 28px;font-size:13.5px;border-bottom:1px dashed var(--line);}
+  .promise li:last-child{border-bottom:none;}
+  .promise li::before{content:"\2713";position:absolute;left:2px;top:7px;color:var(--green);font-weight:900;}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin-top:4px;}
+  .flow .fs{flex:1;min-width:150px;background:var(--orange-tint);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--gray);}
+  .flow .fs b{display:block;color:var(--crail);font-size:13px;margin-bottom:2px;font-weight:800;}
+
+  /* ===== inputs ===== */
+  label.field{display:block;font-size:12.5px;font-weight:800;margin:6px 0 6px;color:var(--crail);}
+  input[type=text],textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font-family:inherit;
+    font-size:14px;background:#fff;color:var(--ink);margin-bottom:4px;font-weight:600;resize:vertical;}
+  input[type=text]:focus,textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(217,119,87,.16);}
+  .who-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  @media(max-width:520px){.who-grid{grid-template-columns:1fr;}}
+
+  /* ===== checklist ===== */
+  .chk{display:flex;align-items:flex-start;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;
+    margin-bottom:9px;background:#fff;transition:.12s;}
+  .chk.on{background:var(--green-tint);border-color:#cbe8d6;}
+  .chk input[type=checkbox]{margin-top:3px;width:19px;height:19px;accent-color:var(--orange);flex:0 0 auto;cursor:pointer;}
+  .chk .meta{flex:1;min-width:0;}
+  .chk .id{font-size:14px;font-weight:800;color:var(--ink);}
+  .opt-tag{display:inline-block;font-size:10px;font-weight:800;color:var(--cloudy);border:1px solid var(--line);border-radius:99px;padding:0 7px;margin-left:6px;vertical-align:middle;}
+  .chk.on .id{color:#226b43;}
+  .chk .desc{font-size:12.5px;color:var(--gray);line-height:1.65;font-weight:500;margin-top:2px;}
+  .chk .acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;align-items:center;}
+  .lk{font-size:12px;font-weight:800;padding:6px 12px;border:1px solid var(--orange);border-radius:8px;background:#fff;color:var(--crail);
+    text-decoration:none;display:inline-flex;align-items:center;gap:5px;}
+  .lk:hover{background:var(--orange-tint);}
+  .lk.pending{border-style:dashed;border-color:var(--cloudy);color:var(--cloudy);cursor:default;font-weight:700;}
+  .hintbtn{background:none;border:none;color:var(--orange);font-size:11.5px;font-weight:800;cursor:pointer;padding:4px 2px;font-family:inherit;}
+  .hint-body{display:none;margin-top:6px;font-size:12px;color:var(--gray);background:var(--pampas);border:1px dashed var(--line);
+    border-radius:8px;padding:8px 11px;line-height:1.65;}
+  .hint-body.open{display:block;}
+  .chk textarea{margin-top:9px;font-size:13px;}
+
+  /* ===== buttons ===== */
+  button.btn{font-family:inherit;font-weight:800;cursor:pointer;padding:12px 18px;font-size:14px;border-radius:10px;
+    border:1px solid var(--orange);background:#fff;color:var(--crail);transition:.12s;}
+  button.btn:hover{background:var(--orange-tint);}
+  button.btn.primary{background:var(--orange);color:#fff;border-color:var(--orange);}
+  button.btn.primary:hover{background:var(--crail);}
+  button.btn.big{width:100%;padding:15px;font-size:15px;}
+  button.btn:active{transform:translateY(1px);}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;}
+  .nav .btn{flex:0 0 auto;}
+
+  /* ===== STAGE3 ===== */
+  .formbox{background:var(--orange-tint);border:1px solid #f0d9cd;border-radius:12px;padding:15px 16px;margin:4px 0 18px;font-size:13px;color:var(--gray);}
+  .formbox .oh{font-weight:800;color:var(--crail);font-size:13.5px;margin-bottom:6px;}
+  .formbox a.lk{margin-top:10px;}
+  .summary-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;}
+  .status{margin-top:12px;font-size:12.5px;color:var(--gray);}
+  .status.ok{color:#226b43;font-weight:800;}
+  .preview{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px;
+    font-size:12px;color:var(--gray);white-space:pre-wrap;font-family:"SF Mono","Menlo",monospace;line-height:1.65;max-height:240px;overflow:auto;}
+  .cleared{display:none;text-align:center;padding:6px 0 2px;}
+  .cleared.show{display:block;animation:fade .3s;}
+  .cleared .badge-big{display:inline-block;background:var(--grad-orange);color:#fff;border-radius:99px;padding:9px 22px;font-size:16px;font-weight:900;letter-spacing:1px;box-shadow:0 8px 22px rgba(217,119,87,.35);}
+  .cleared h3{font-size:19px;font-weight:900;margin:13px 0 3px;color:var(--ink);}
+  .cleared p{font-size:13px;color:var(--gray);margin:0;}
+
+  .foot{margin:26px 0 0;padding:16px 6px 0;text-align:center;font-size:11.5px;color:var(--cloudy);line-height:1.85;border-top:1px solid var(--line);}
+  .foot .pill{display:inline-block;background:var(--crail);color:#fff;font-weight:800;padding:2px 11px;margin:0 5px 6px 0;font-size:10.5px;letter-spacing:.4px;border-radius:99px;}
+  .toast{position:fixed;top:18px;left:50%;transform:translate(-50%,0);background:var(--orange);color:#fff;
+    border-radius:12px;box-shadow:0 10px 30px rgba(217,119,87,.5);padding:12px 24px;font-size:16px;z-index:50;
+    opacity:0;pointer-events:none;white-space:nowrap;font-weight:900;}
+  .toast.show{animation:pop 1.8s forwards;}
+  @keyframes pop{0%{transform:translate(-50%,6px) scale(.6);opacity:0}18%{transform:translate(-50%,0) scale(1.1);opacity:1}
+    78%{transform:translate(-50%,0) scale(1);opacity:1}100%{transform:translate(-50%,-10px) scale(1);opacity:0}}
+  .confetti{position:fixed;top:-14px;width:9px;height:9px;z-index:60;pointer-events:none;border-radius:2px;animation:confall 2.3s ease-in forwards;}
+  @keyframes confall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(106vh) rotate(560deg);opacity:.9}}
+  .modal{position:fixed;inset:0;background:rgba(31,31,31,.5);display:flex;align-items:center;justify-content:center;z-index:80;padding:20px;}
+  .modal-box{background:#fff;max-width:420px;width:100%;padding:24px 22px;border-radius:16px;}
+  .modal-title{font-size:17px;font-weight:900;color:var(--ink);margin-bottom:8px;}
+  .modal-msg{font-size:13px;color:var(--gray);line-height:1.75;margin-bottom:18px;}
+  .modal-btns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;}
+  .modal-btns .danger{background:var(--crail);color:#fff;border-color:var(--crail);}
+  .modal-btns .danger:hover{background:#a94f30;}
+  .steps .s:focus-visible,.mute:focus-visible,.lk:focus-visible,.btn:focus-visible,.cu summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px;}
+  @media (max-width:520px){
+    body{padding:16px 12px 60px;}
+    header{gap:10px;}
+    header .mascot{width:78px;}
+    header .mascot svg{width:78px;height:auto;}
+    header h1{font-size:20px;}
+    .head-main{padding-right:42px;}
+    .steps .s{font-size:13px;padding:10px 3px;}
+    .panel{padding:18px 16px;}
+  }
+</style>
+</head>
+<body>
+<div id="toast" class="toast pixel"></div>
+<div class="wrap">
+  <header>
+    <div class="mascot" id="mascot">
+      <svg viewBox="-1 -7 18 24" width="120" height="160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="clawdくん（研修サポート）がPCで作業中">
+        <defs>
+          <style>
+            .body-bounce{transform-origin:7.5px 15px;animation:body-bounce .35s infinite ease-in-out;}
+            .breathe{transform-origin:7.5px 13px;animation:breathe 3.2s infinite ease-in-out;}
+            .arm-l-type{transform-origin:2px 10px;animation:type-l .15s infinite ease-in-out;}
+            .arm-r-type{transform-origin:13px 10px;animation:type-r .12s infinite ease-in-out;}
+            .eyes-code{transform-origin:7.5px 9px;animation:eye-code 10s infinite ease-in-out;}
+            .code-line{transform-box:fill-box;transform-origin:left center;}
+            .cl1{animation:cl1 6s infinite;}.cl2{animation:cl2 6s infinite;}.cl3{animation:cl3 6s infinite;}.cl4{animation:cl4 6s infinite;}
+            .key-flash{opacity:0;}
+            .kf1{animation:kflash .6s infinite;}.kf2{animation:kflash .8s infinite;animation-delay:-.25s;}.kf3{animation:kflash .5s infinite;animation-delay:-.1s;}
+            .kf4{animation:kflash .7s infinite;animation-delay:-.45s;}.kf5{animation:kflash .55s infinite;animation-delay:-.3s;}.kf6{animation:kflash .9s infinite;animation-delay:-.5s;}
+            .data-bit{opacity:0;animation:float-data 1.5s infinite linear;}
+            .d1{animation-delay:0s;}.d2{animation-delay:-.4s;}.d3{animation-delay:-.8s;}.d4{animation-delay:-1.2s;}
+            .shadow-anim{transform-origin:7.5px 15.5px;animation:shadow-bob .4s infinite ease-in-out;}
+            @keyframes body-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(.8px)}}
+            @keyframes breathe{0%,100%{transform:scale(1,1) translate(0,0)}50%{transform:scale(1.02,.98) translate(0,.5px)}}
+            @keyframes shadow-bob{0%,100%{transform:scaleX(1.02);opacity:.5}50%{transform:scaleX(1.05);opacity:.55}}
+            @keyframes type-l{0%{transform:rotate(-5deg)}25%{transform:rotate(-38deg)}50%{transform:rotate(-10deg)}75%{transform:rotate(-30deg)}100%{transform:rotate(-5deg)}}
+            @keyframes type-r{0%{transform:rotate(5deg)}25%{transform:rotate(38deg)}50%{transform:rotate(10deg)}75%{transform:rotate(30deg)}100%{transform:rotate(5deg)}}
+            @keyframes eye-code{0%{transform:translate(0,1px) scaleY(.6)}14%{transform:translate(0,1px) scaleY(.6)}15%{transform:translate(0,1px) scaleY(.1)}16%{transform:translate(0,1px) scaleY(.6)}36%{transform:translate(0,1px) scaleY(.6)}37%{transform:translate(0,1px) scaleY(.1)}38%{transform:translate(0,1px) scaleY(.6)}54%{transform:translate(0,1px) scaleY(.6)}55%{transform:translate(0,1px) scaleY(.1)}57%{transform:translate(-1px,-.5px) scaleY(1)}62%{transform:translate(1.5px,-.5px) scaleY(1)}64%{transform:translate(-.5px,-.3px) scaleY(1)}69%{transform:translate(1.5px,-.5px) scaleY(1)}71%{transform:translate(1px,-.3px) scaleY(.1)}73%{transform:translate(0,1px) scaleY(.6)}89%{transform:translate(0,1px) scaleY(.6)}90%{transform:translate(0,1px) scaleY(.1)}91%{transform:translate(0,1px) scaleY(.6)}100%{transform:translate(0,1px) scaleY(.6)}}
+            @keyframes cl1{0%{transform:scaleX(0);opacity:0}3%{transform:scaleX(0);opacity:1}13%{transform:scaleX(1);opacity:1}13%,78%{transform:scaleX(1) translateY(0);opacity:1}88%{transform:scaleX(1) translateY(-3px);opacity:0}89%,100%{transform:scaleX(0) translateY(0);opacity:0}}
+            @keyframes cl2{0%,14%{transform:scaleX(0);opacity:0}15%{transform:scaleX(0);opacity:1}27%{transform:scaleX(1);opacity:1}27%,82%{transform:scaleX(1) translateY(0);opacity:1}91%{transform:scaleX(1) translateY(-3px);opacity:0}92%,100%{transform:scaleX(0) translateY(0);opacity:0}}
+            @keyframes cl3{0%,29%{transform:scaleX(0);opacity:0}30%{transform:scaleX(0);opacity:1}42%{transform:scaleX(1);opacity:1}42%,85%{transform:scaleX(1) translateY(0);opacity:1}93%{transform:scaleX(1) translateY(-3px);opacity:0}94%,100%{transform:scaleX(0) translateY(0);opacity:0}}
+            @keyframes cl4{0%,44%{transform:scaleX(0);opacity:0}45%{transform:scaleX(0);opacity:1}57%{transform:scaleX(1);opacity:1}57%,88%{transform:scaleX(1) translateY(0);opacity:1}95%{transform:scaleX(1) translateY(-3px);opacity:0}96%,100%{transform:scaleX(0) translateY(0);opacity:0}}
+            @keyframes kflash{0%,70%,100%{opacity:0}35%{opacity:.8}}
+            @keyframes float-data{0%{transform:translateY(0) scale(.5);opacity:0}10%{opacity:.8}100%{transform:translateY(-17px) scale(1);opacity:0}}
+          </style>
+          <g id="clawd-packet"><rect x="0" y="0" width="1.5" height="1.5"/></g>
+        </defs>
+        <rect class="shadow-anim" x="3" y="15" width="9" height="1" fill="#000" opacity="0.5"/>
+        <g fill="#E8A07A">
+          <use href="#clawd-packet" class="data-bit d1" x="3" y="7"/>
+          <use href="#clawd-packet" class="data-bit d2" x="7" y="8"/>
+          <use href="#clawd-packet" class="data-bit d3" x="11" y="7"/>
+          <use href="#clawd-packet" class="data-bit d4" x="5" y="8"/>
+        </g>
+        <g transform="translate(1.25,0)">
+          <rect x="-0.5" y="-6" width="13.5" height="10.5" fill="#1E1E2E" rx="0.3"/>
+          <rect x="-0.5" y="-6" width="13.5" height="1.2" fill="#2D2D3D" rx="0.3"/>
+          <rect x="0.3" y="-5.6" width="0.5" height="0.4" fill="#FF5F56"/>
+          <rect x="1.2" y="-5.6" width="0.5" height="0.4" fill="#FFBD2E"/>
+          <rect x="2.1" y="-5.6" width="0.5" height="0.4" fill="#27C93F"/>
+          <rect class="code-line cl1" x="0.5" y="-3.5" width="5" height="0.7" fill="#E89372" opacity="0.85"/>
+          <rect class="code-line cl2" x="2" y="-1.8" width="8" height="0.7" fill="#E89372" opacity="0.85"/>
+          <rect class="code-line cl3" x="2" y="-0.1" width="4.5" height="0.7" fill="#FFC107" opacity="0.8"/>
+          <rect class="code-line cl4" x="0.5" y="1.6" width="2" height="0.7" fill="#D97757" opacity="0.8"/>
+        </g>
+        <g class="body-bounce"><g class="breathe">
+          <g fill="#DE886D"><rect x="3" y="13" width="1" height="2"/><rect x="5" y="13" width="1" height="2"/><rect x="9" y="13" width="1" height="2"/><rect x="11" y="13" width="1" height="2"/><rect x="2" y="6" width="11" height="7"/></g>
+          <g class="eyes-code" fill="#000"><rect x="4" y="8" width="1" height="2"/><rect x="10" y="8" width="1" height="2"/></g>
+        </g></g>
+        <g transform="translate(-0.5,11.8)">
+          <rect x="0" y="0" width="16" height="3.2" fill="#455A64" rx="0.3"/>
+          <g fill="#78909C"><rect x="0.5" y="0.4" width="1" height="0.7"/><rect x="1.8" y="0.4" width="1" height="0.7"/><rect x="3.5" y="0.4" width="6" height="0.7" rx="0.2"/><rect x="10.2" y="0.4" width="1" height="0.7"/><rect x="11.5" y="0.4" width="1" height="0.7"/><rect x="12.8" y="0.4" width="1" height="0.7"/><rect x="14.1" y="0.4" width="1.3" height="0.7"/></g>
+          <g fill="#78909C"><rect x="0.8" y="1.3" width="0.9" height="0.7"/><rect x="2.0" y="1.3" width="0.9" height="0.7"/><rect x="3.2" y="1.3" width="0.9" height="0.7"/><rect x="4.4" y="1.3" width="0.9" height="0.7"/><rect x="5.6" y="1.3" width="0.9" height="0.7"/><rect x="6.8" y="1.3" width="0.9" height="0.7"/><rect x="8.0" y="1.3" width="0.9" height="0.7"/><rect x="9.2" y="1.3" width="0.9" height="0.7"/><rect x="10.4" y="1.3" width="0.9" height="0.7"/><rect x="11.6" y="1.3" width="0.9" height="0.7"/><rect x="12.8" y="1.3" width="0.9" height="0.7"/><rect x="14.0" y="1.3" width="0.9" height="0.7"/></g>
+          <g fill="#78909C"><rect x="0.5" y="2.2" width="0.9" height="0.7"/><rect x="1.7" y="2.2" width="0.9" height="0.7"/><rect x="2.9" y="2.2" width="0.9" height="0.7"/><rect x="4.1" y="2.2" width="0.9" height="0.7"/><rect x="5.3" y="2.2" width="0.9" height="0.7"/><rect x="6.5" y="2.2" width="0.9" height="0.7"/><rect x="7.7" y="2.2" width="0.9" height="0.7"/><rect x="8.9" y="2.2" width="0.9" height="0.7"/><rect x="10.1" y="2.2" width="0.9" height="0.7"/><rect x="11.3" y="2.2" width="0.9" height="0.7"/><rect x="12.5" y="2.2" width="0.9" height="0.7"/><rect x="13.7" y="2.2" width="0.9" height="0.7"/><rect x="14.9" y="2.2" width="0.6" height="0.7"/></g>
+          <g fill="#B0BEC5"><rect class="key-flash kf1" x="4.4" y="1.3" width="0.9" height="0.7"/><rect class="key-flash kf2" x="9.2" y="1.3" width="0.9" height="0.7"/><rect class="key-flash kf3" x="2.9" y="2.2" width="0.9" height="0.7"/><rect class="key-flash kf4" x="7.7" y="2.2" width="0.9" height="0.7"/><rect class="key-flash kf5" x="11.6" y="1.3" width="0.9" height="0.7"/><rect class="key-flash kf6" x="3.5" y="0.4" width="6" height="0.7" rx="0.2"/></g>
+        </g>
+        <g class="body-bounce"><g class="breathe"><g fill="#DE886D"><g class="arm-l-type"><rect x="0" y="9" width="2" height="2"/></g><g class="arm-r-type"><rect x="13" y="9" width="2" height="2"/></g></g></g></g>
+      </svg>
+    </div>
+    <div class="head-main">
+      <p class="eyebrow pixel">CLAUDE CODE 法人研修</p>
+      <h1><span class="u">じゅんび</span>ポータル</h1>
+      <div class="bubble" id="bubble">Claude Code研修へようこそ！当日までの準備を、ここでいっしょに進めましょう🍀</div>
+    </div>
+    <button class="mute" id="mute" onclick="toggleMute(this)" title="効果音 ON/OFF">🔊</button>
+  </header>
+
+  <div class="banner how"><b>このページの使い方</b>：① <b>知る</b>（研修の流れをサッと確認）→ ② <b>そろえる</b>（当日までの準備をチェック）→ ③ <b>出す</b>（準備完了を事務局へ送る）。進み具合は自動で保存されます。</div>
+  <div class="banner notice">本ページは <b>DAIJOBU株式会社</b> が提供する Claude Code 研修の<b>受講者向け</b>です。関係者以外へのURL共有・再配布はご遠慮ください。</div>
+  <div id="resumeBar" class="banner resume" style="display:none"><span><b>続きから再開</b>：前回の入力とチェックを復元しました。タブの<b>✓</b>で完了済みが分かります。</span><span class="resume-btns"><button onclick="document.getElementById('resumeBar').style.display='none'">閉じる</button><button onclick="askReset()">最初から</button></span></div>
+
+  <div class="steps">
+    <div class="s active" data-s="1"><small class="pixel">STEP 1</small>① 知る</div>
+    <div class="s" data-s="2"><small class="pixel">STEP 2</small>② そろえる</div>
+    <div class="s" data-s="3"><small class="pixel">STEP 3</small>③ 出す</div>
+  </div>
+  <div class="xp pcard">
+    <span class="xp-label pixel">じゅんび度</span>
+    <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+    <span class="xp-num pixel" id="xpNum">0/9</span>
+  </div>
+
+  <!-- ===== STEP 1 知る ===== -->
+  <section class="panel pcard active" data-p="1">
+    <h2>① 知る — 研修ぜんたいの流れ</h2>
+    <p class="lead">まずは全4回でどこまで行くのかを、サッとつかんでおきましょう（読むだけでOK）。</p>
+
+    <div class="sect-title">カリキュラム（全4回 × 各3時間 ＝ 計12時間）</div>
+    <div class="curr" id="currList"></div>
+
+    <div class="sect-title">この研修がお約束すること</div>
+    <ul class="promise" id="promiseList"></ul>
+
+    <div class="sect-title">当日のすすめ方</div>
+    <div class="flow">
+      <div class="fs"><b>まず動かす</b>自分のPCでClaude Codeを起動して、手を動かすところから</div>
+      <div class="fs"><b>講師が解説</b>動かした実物を題材に、概念をその場で腹落ちさせる</div>
+      <div class="fs"><b>自分の業務で試す</b>持ち寄った業務で、すぐ使える形まで持っていく</div>
+    </div>
+
+    <div class="nav"><span></span><button class="btn primary" onclick="go(2)">② じゅんびへ ▶</button></div>
+  </section>
+
+  <!-- ===== STEP 2 そろえる ===== -->
+  <section class="panel pcard" data-p="2">
+    <h2>② そろえる — 当日までの準備チェック</h2>
+    <p class="lead">下のチェックを上から進めてください。チェックするほど「じゅんび度」が上がります。つまずいても当日サポートするので大丈夫です。</p>
+
+    <label class="field">▶ お名前 ／ 会社名（任意・準備完了サマリーに入ります）</label>
+    <div class="who-grid">
+      <input type="text" id="person" placeholder="お名前（例：山中）">
+      <input type="text" id="company" placeholder="会社名（例：DAIJOBU株式会社）">
+    </div>
+
+    <div id="checkArea"></div>
+
+    <div class="nav"><button class="btn" onclick="go(1)">◀ もどる</button><button class="btn primary" onclick="go(3)">③ 出すへ ▶</button></div>
+  </section>
+
+  <!-- ===== STEP 3 出す ===== -->
+  <section class="panel pcard" data-p="3">
+    <h2>③ 出す — 準備できたことを伝える</h2>
+    <p class="lead">準備が終わったら、事前ヒアリングへの回答と「準備完了サマリー」を事務局・講師へ送ってください。</p>
+
+    <div class="cleared" id="cleared">
+      <span class="badge-big pixel">★ じゅんび ALL CLEAR ★</span>
+      <h3>準備おつかれさまでした！</h3>
+      <p id="clearedSub">あとはサマリーを送れば、当日は手ぶらでOKです。</p>
+    </div>
+
+    <div class="sect-title">1. 事前ヒアリングに答える</div>
+    <div class="formbox">
+      <div class="oh">事前ヒアリングフォーム</div>
+      研修をあなたの業務に合わせるための、5分ほどのアンケートです。開講7日前までにご回答ください。
+      <div id="formLinkSlot"></div>
+    </div>
+
+    <div class="sect-title">2. 準備完了サマリーを送る</div>
+    <p class="lead" style="margin-bottom:10px">チェック状況と「扱いたい業務」をまとめます。ダウンロードかコピーして、事務局へのSlack・メールに貼ってください。</p>
+    <div class="summary-actions">
+      <button class="btn primary" onclick="downloadSummary(this)">⬇ サマリーをダウンロード</button>
+      <button class="btn" onclick="copySummary(this)">📋 コピーする</button>
+      <button class="btn" onclick="togglePreview(this)">👁 中身を見る</button>
+    </div>
+    <div class="status" id="sumStatus"></div>
+    <div class="preview" id="sumPreview" style="display:none"></div>
+
+    <div class="nav"><button class="btn" onclick="go(2)">◀ もどる</button><span></span></div>
+  </section>
+
+  <footer class="foot"><span class="pill">受講者限定</span><span class="pill">無断転載・再配布禁止</span><br>© 2026 DAIJOBU株式会社 — 本ページは DAIJOBU株式会社 が提供しています。著作権は DAIJOBU株式会社 に帰属します。</footer>
+</div>
+
+<div id="confirmReset" class="modal" style="display:none" onclick="if(event.target===this)closeReset()">
+  <div class="modal-box">
+    <div class="modal-title">最初からやり直しますか？</div>
+    <div class="modal-msg">入力した内容（お名前・会社名・扱いたい業務）とチェック状況がすべて消えます。この操作は元に戻せません。</div>
+    <div class="modal-btns">
+      <button class="btn" onclick="closeReset()">キャンセル</button>
+      <button class="btn danger" onclick="resetAll()">↺ はい、リセットする</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== 8bit sound ===== */
+let audioCtx=null, muted=false;
+function ac(){ if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}} if(audioCtx.state==='suspended')audioCtx.resume(); return audioCtx; }
+function tone(freq,start,dur,type){ const c=ac(); if(!c)return; const o=c.createOscillator(),g=c.createGain();
+  o.type=type||'square'; o.frequency.value=freq; o.connect(g); g.connect(c.destination);
+  const t=c.currentTime+start; g.gain.setValueAtTime(0.06,t); g.gain.exponentialRampToValueAtTime(0.0008,t+dur);
+  o.start(t); o.stop(t+dur+0.02); }
+function blip(){ if(muted)return; tone(587,0,0.05); tone(880,0.05,0.07); }
+function tick(){ if(muted)return; tone(720,0,0.03); }
+function checkSfx(){ if(muted)return; tone(660,0,0.04); tone(990,0.05,0.07); }
+function navsfx(){ if(muted)return; tone(494,0,0.05); tone(370,0.05,0.06); }
+function dlSfx(){ if(muted)return; tone(784,0,0.05); tone(988,0.05,0.06); tone(1319,0.11,0.16); }
+function maxSfx(){ if(muted)return; [523,659,784,1047,1319,1047,1568].forEach((f,i)=>tone(f,i*0.1,0.18)); }
+function toggleMute(btn){ muted=!muted; btn.textContent=muted?'🔇':'🔊'; if(!muted)blip(); }
+
+/* ===== mascot pose swap (typing ⇄ happy) ===== */
+let mascotMode='typing';
+const CLAWD_TYPING=document.getElementById('mascot').innerHTML;
+const CLAWD_HAPPY='<svg viewBox="-8 -14 32 32" width="120" height="120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="clawdくん（お祝い）"><defs><style>'
++'.h-bounce{transform-box:fill-box;transform-origin:50% 100%;animation:h-bounce 1s infinite ease-in-out;}'
++'.h-shadow{transform-box:fill-box;transform-origin:50% 50%;animation:h-shadow 1s infinite ease-in-out;}'
++'.h-arml{transform-box:fill-box;transform-origin:100% 50%;animation:h-wavel .15s infinite alternate ease-in-out;}'
++'.h-armr{transform-box:fill-box;transform-origin:0% 50%;animation:h-waver .15s infinite alternate ease-in-out;}'
++'.h-eyes{transform-box:fill-box;transform-origin:50% 50%;animation:h-blink 2s infinite linear;}'
++'.h-sc{opacity:0;animation:h-fc 1.5s infinite step-end;animation-delay:var(--d,0s);}'
++'.h-so{opacity:0;animation:h-fo 1.5s infinite step-end;animation-delay:var(--d,0s);}'
++'@keyframes h-bounce{0%,15%,100%{transform:translateY(0) scaleY(1)}20%{transform:translateY(0) scaleY(.85)}40%{transform:translateY(-10px) scaleY(1.05)}50%{transform:translateY(-12px) scaleY(1)}60%{transform:translateY(-10px) scaleY(1.05)}80%{transform:translateY(0) scaleY(.85)}85%{transform:translateY(0) scaleY(1)}}'
++'@keyframes h-shadow{0%,15%,100%{transform:scale(1);opacity:.5}20%{transform:scale(1.1);opacity:.6}40%{transform:scale(.6);opacity:.2}50%{transform:scale(.5);opacity:.15}60%{transform:scale(.6);opacity:.2}80%{transform:scale(1.1);opacity:.6}85%{transform:scale(1);opacity:.5}}'
++'@keyframes h-wavel{0%{transform:rotate(45deg)}100%{transform:rotate(85deg)}}'
++'@keyframes h-waver{0%{transform:rotate(-45deg)}100%{transform:rotate(-85deg)}}'
++'@keyframes h-blink{0%,46%,54%,100%{transform:scaleY(1)}50%{transform:scaleY(.1)}}'
++'@keyframes h-fc{0%{opacity:0}10%{opacity:1}30%{opacity:0}100%{opacity:0}}'
++'@keyframes h-fo{0%{opacity:0}20%{opacity:1}40%{opacity:0}100%{opacity:0}}'
++'</style><g id="h-spark"><rect class="h-sc" x="-0.5" y="-0.5" width="1" height="1"/><path class="h-so" d="M -0.5,-1.5 h1 v1 h-1 z M -0.5,0.5 h1 v1 h-1 z M -1.5,-0.5 h1 v1 h-1 z M 0.5,-0.5 h1 v1 h-1 z"/></g></defs>'
++'<rect class="h-shadow" x="3" y="15" width="9" height="1" fill="#000000"/>'
++'<g><use href="#h-spark" x="-4" y="-2" fill="#FFD700" style="--d:0s"/><use href="#h-spark" x="18" y="-4" fill="#FFA000" style="--d:.3s"/><use href="#h-spark" x="20" y="10" fill="#FFF59D" style="--d:.6s"/><use href="#h-spark" x="-6" y="12" fill="#FFC107" style="--d:.9s"/><use href="#h-spark" x="7" y="-8" fill="#FFF59D" style="--d:1.2s"/><use href="#h-spark" x="-2" y="6" fill="#FFD700" style="--d:.7s"/></g>'
++'<g class="h-bounce"><g fill="#DE886D"><rect x="3" y="13" width="1" height="2"/><rect x="5" y="13" width="1" height="2"/><rect x="9" y="13" width="1" height="2"/><rect x="11" y="13" width="1" height="2"/><rect x="2" y="6" width="11" height="7"/><g class="h-arml"><rect x="0" y="9" width="2" height="2"/></g><g class="h-armr"><rect x="13" y="9" width="2" height="2"/></g></g><g class="h-eyes" fill="#000000"><rect x="4" y="8" width="1" height="2"/><rect x="10" y="8" width="1" height="2"/></g></g></svg>';
+function setMascot(which){if(which===mascotMode)return;const m=document.getElementById('mascot');if(!m)return;m.innerHTML=which==='happy'?CLAWD_HAPPY:CLAWD_TYPING;mascotMode=which;}
+function hop(){const m=document.getElementById('mascot');if(!m)return;m.classList.remove('hop');void m.offsetWidth;m.classList.add('hop');}
+function say(m){const b=document.getElementById('bubble');b.textContent=m;b.classList.remove('say');void b.offsetWidth;b.classList.add('say');}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+/* ===== content data ===== */
+const CURRICULUM=[
+  {n:1,theme:'概念理解・初期設定',goal:'全員が基本概念を理解し、自分のPCで安全に動かせる',take:'セットアップ完了チェックリスト／自分用CLAUDE.md初稿／業務棚卸しメモ'},
+  {n:2,theme:'業務別の活用',goal:'自分の業務で使う具体的な導線を1つ以上持つ',take:'業務活用シナリオ／業務別プロンプト・手順テンプレ／AIに渡してよい情報の初期メモ'},
+  {n:3,theme:'組織での活用',goal:'組織で共有できるルール・ファイル構成・ナレッジ運用を作る',take:'自社版CLAUDE.mdドラフト／context設計図／組織展開ロードマップ初稿'},
+  {n:4,theme:'品質保証・セキュリティ',goal:'AI生成物のレビュー基準・機密情報ルール・継続改善フローを固める',take:'セキュリティ運用ルール／レビュー基準／30日AI活用ロードマップ／修了証'}
+];
+const PROMISES=[
+  '非エンジニア・AI初心者でもわかりやすい。誰も置いていかない',
+  'つけ焼き刃ではなく本質的。経営者・マネジャーにこそ価値がある',
+  '教科書的な完全網羅ではなく、実践的でインタラクティブ',
+  'セキュリティ・品質・安全をしっかり担保する',
+  '「受けて終わり」にしない。本当に使えるようになる'
+];
+
+/* 事前ヒアリングフォームのURL。事務局が確定URLを入れる。空なら「事務局から案内」表示 */
+const HEARING_FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSdAGVNqjfySK12EZ_2mMLP9gQo9uqZIxc4uWkb363dj3BCWnw/viewform';
+
+/* チェックリスト。link:{url,label} があればボタン表示／pending:true は「リンクは確定後」表示 */
+const CHECK_GROUPS=[
+  {group:'A. ツールの準備（必須5 ＋ 任意1）',items:[
+    {id:'claude',label:'Claude Code をダウンロード',desc:'研修で使う主役のツールです。お使いのPC（Mac / Windows）に合わせて入れておきましょう。',link:{url:'https://docs.claude.com/en/docs/claude-code',label:'インストール手順'},hint:'手順は当日もサポートします。今うまく入らなくても大丈夫です。'},
+    {id:'pro',label:'Claude の有料プランを契約',desc:'研修中にClaude Codeを動かすために必要です（Pro以上）。すでにご契約ならOK。',link:{url:'https://claude.ai/',label:'プランを見る'},hint:'会社で契約予定の場合は、事務局にその旨だけ伝えておいてください。'},
+    {id:'vscode',label:'VS Code をインストール',desc:'設定ファイルやコードを見るためのエディタです。普段使わない方も入れておくとスムーズ。',link:{url:'https://code.visualstudio.com/',label:'公式サイト'},hint:''},
+    {id:'typeless',label:'Typeless（音声入力）を準備',desc:'声で指示できると一気に楽になります。研修中に体験します。',link:{url:'https://www.typeless.com/',label:'公式サイト'},hint:'入れておくと当日スムーズです。声入力に慣れると一気に速くなります。'},
+    {id:'circleback',label:'Circleback（議事録）を準備',desc:'打ち合わせの自動議事録に使います。研修中に体験します。',link:{url:'https://circleback.ai/',label:'公式サイト'},hint:''},
+    {id:'voicevox',label:'VOICEVOX（音声通知）を準備',desc:'AIが声で話しかけてくれる音声合成ツール。とてもおすすめで本当は全員に入れてほしいのですが、社用PCだとインストールが難しい場合があるため任意にしています。入れられる方はぜひどうぞ。',link:{url:'https://voicevox.hiroshiba.jp/',label:'公式サイト'},optional:true,hint:'管理者権限がない・インストール制限のある社用PCでは、無理に入れなくてOKです。研修では講師のデモで体験できます。'}
+  ]},
+  {group:'B. PC環境の確認（2点）',items:[
+    {id:'os',label:'OSを最新（または1つ前）に更新',desc:'古いOSだとClaude Codeや関連ツールが正常に動かないことがあります（Mac / Windows どちらも）。',hint:'バージョンの調べ方が分からなければ、当日サポートします。'},
+    {id:'mem',label:'メモリ16GB以上を確認',desc:'8GB未満だと動作が重く、せっかくの研修時間を活かしにくいことがあります。',hint:'「このMacについて」/「設定 > システム」から確認できます。'}
+  ]},
+  {group:'C. 研修の中身の準備（2点）',items:[
+    {id:'tasks',label:'研修で扱いたい業務を3〜5個 決める',desc:'普段の仕事で「これをAIに任せたい・楽にしたい」を書き出してください。当日この業務で実際に試します。',input:true,hint:'例：メール返信／議事録の要約／提案書づくり／リサーチ／データ集計 など'},
+    {id:'sample',label:'機密を含まないサンプル資料を用意',desc:'当日その場で試すための、社外秘でない資料を1〜2点ご用意ください。',hint:'顧客名・金額・個人情報などは伏せた、または架空のものでOKです。'}
+  ]}
+];
+
+const state={person:'',company:'',tasks:'',checks:new Set()};
+function allItems(){return CHECK_GROUPS.reduce((a,g)=>a.concat(g.items),[]);}
+function requiredItems(){return allItems().filter(it=>!it.optional);}
+function totalCount(){return requiredItems().length;}
+function doneRequired(){const r=new Set(requiredItems().map(it=>it.id));return [...state.checks].filter(id=>r.has(id)).length;}
+
+/* ===== render STEP1 ===== */
+function renderStep1(){
+  const cl=document.getElementById('currList');
+  cl.innerHTML=CURRICULUM.map((c,i)=>'<details class="cu"'+(i===0?' open':'')+'><summary><span class="no">第'+c.n+'回</span><span>'+esc(c.theme)+'</span><span class="arr">▶</span></summary>'+
+    '<div class="body"><div class="kv"><span class="k">到達ゴール：</span>'+esc(c.goal)+'</div><div class="kv"><span class="k">持ち帰るもの：</span>'+esc(c.take)+'</div></div></details>').join('');
+  cl.querySelectorAll('.cu summary').forEach(s=>s.addEventListener('click',()=>tick()));
+  document.getElementById('promiseList').innerHTML=PROMISES.map(p=>'<li>'+esc(p)+'</li>').join('');
+}
+
+/* ===== render STEP2 checklist ===== */
+function renderChecklist(){
+  const area=document.getElementById('checkArea');
+  let h='';
+  CHECK_GROUPS.forEach(g=>{
+    h+='<div class="sect-title">'+esc(g.group)+'</div>';
+    g.items.forEach(it=>{
+      h+='<div class="chk" data-row="'+it.id+'"><input type="checkbox" data-chk="'+it.id+'" aria-label="'+esc(it.label)+'">'+
+        '<div class="meta"><span class="id">'+esc(it.label)+(it.optional?' <span class="opt-tag">任意</span>':'')+'</span><div class="desc">'+esc(it.desc)+'</div>';
+      h+='<div class="acts">';
+      if(it.link){h+='<a class="lk" href="'+it.link.url+'" target="_blank" rel="noopener">🔗 '+esc(it.link.label)+'</a>';}
+      else if(it.pending){h+='<span class="lk pending">🔗 リンクは確定後に差し込み</span>';}
+      if(it.hint){h+='<button class="hintbtn" data-hint="'+it.id+'">つまずいたら ▾</button>';}
+      h+='</div>';
+      if(it.hint){h+='<div class="hint-body" data-hintbody="'+it.id+'">'+esc(it.hint)+'</div>';}
+      if(it.input){h+='<textarea data-tasks rows="3" placeholder="1. 　／　2. 　／　3. （3〜5個）"></textarea>';}
+      h+='</div></div>';
+    });
+  });
+  area.innerHTML=h;
+  area.querySelectorAll('[data-chk]').forEach(cb=>cb.addEventListener('change',e=>{
+    const id=e.target.dataset.chk;
+    if(e.target.checked){state.checks.add(id);checkSfx();}else{state.checks.delete(id);tick();}
+    document.querySelector('.chk[data-row="'+id+'"]').classList.toggle('on',e.target.checked);
+    updateProgress(false);saveState();
+  }));
+  area.querySelectorAll('[data-hint]').forEach(b=>b.addEventListener('click',()=>{
+    const body=document.querySelector('[data-hintbody="'+b.dataset.hint+'"]');
+    const open=body.classList.toggle('open');b.textContent=open?'つまずいたら ▴':'つまずいたら ▾';tick();
+  }));
+  const ta=area.querySelector('[data-tasks]');
+  if(ta)ta.addEventListener('input',e=>{state.tasks=e.target.value;saveState();});
+}
+
+/* ===== progress ===== */
+let wasComplete=false;
+function updateProgress(silent){
+  const total=totalCount(),done=doneRequired();
+  const complete=(done===total);
+  document.getElementById('xpFill').style.width=(done/total*100)+'%';
+  document.getElementById('xpNum').textContent=(complete?'★OK':done+'/'+total);
+  document.querySelectorAll('.steps .s').forEach(s=>{
+    if(+s.dataset.s===2)s.classList.toggle('done',complete);
+  });
+  const cleared=document.getElementById('cleared');
+  const sub=document.getElementById('clearedSub');
+  if(complete){
+    cleared.classList.add('show');
+    if(sub)sub.textContent='あなたの「扱いたい業務」も受け取りました。あとはサマリーを送れば当日は手ぶらでOKです。';
+    if(silent){setMascot('happy');}
+    else if(!wasComplete){
+      setMascot('happy');hop();confetti();showToast('★ じゅんび ALL CLEAR！');maxSfx();
+      say('ぜんぶ準備OK！おつかれさまでした🎉 最後に「準備完了サマリー」を事務局へ送りましょう');
+    }
+  }else{
+    cleared.classList.remove('show');setMascot('typing');
+    if(!silent){
+      const rest=total-done;
+      if(done>0)say('いい調子です！あと '+rest+' 項目でじゅんびOK💪');
+    }
+  }
+  wasComplete=complete;
+}
+
+/* ===== nav ===== */
+function go(n){
+  navsfx();
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',+p.dataset.p===n));
+  document.querySelectorAll('.steps .s').forEach(s=>s.classList.toggle('active',+s.dataset.s===n));
+  if(n===3)renderFormSlot();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.remove('show');void t.offsetWidth;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800);}
+function confetti(){const cols=['#d97757','#e89372','#c15f3c','#ffc107','#3e9c6d','#f4d35e'];
+  for(let i=0;i<32;i++){const s=document.createElement('div');s.className='confetti';
+    s.style.left=(Math.random()*100)+'%';s.style.background=cols[i%cols.length];
+    s.style.animationDelay=(Math.random()*0.5)+'s';document.body.appendChild(s);
+    setTimeout(()=>s.remove(),2800);}}
+
+/* ===== STEP3 form link + summary ===== */
+function renderFormSlot(){
+  const slot=document.getElementById('formLinkSlot');if(!slot)return;
+  if(HEARING_FORM_URL){slot.innerHTML='<a class="lk" href="'+HEARING_FORM_URL+'" target="_blank" rel="noopener">🔗 ヒアリングフォームを開く</a>';}
+  else{slot.innerHTML='<div style="margin-top:10px;font-size:12px;color:var(--cloudy)">※ フォームのリンクは事務局からの案内メールに記載しています。</div>';}
+}
+function buildSummary(){
+  const total=totalCount();
+  let md='# Claude Code研修 事前準備 完了報告\n\n';
+  md+='- お名前：'+(state.person.trim()||'（未記入）')+'\n';
+  md+='- 会社名：'+(state.company.trim()||'（未記入）')+'\n';
+  md+='- じゅんび度：'+doneRequired()+'／'+total+' 完了\n';
+  CHECK_GROUPS.forEach(g=>{
+    md+='\n## '+g.group+'\n';
+    g.items.forEach(it=>{md+='- ['+(state.checks.has(it.id)?'x':' ')+'] '+it.label+(it.optional?'（任意）':'')+'\n';});
+  });
+  md+='\n## 研修で扱いたい業務（3〜5個）\n'+(state.tasks.trim()||'（未記入）')+'\n';
+  return md;
+}
+function downloadSummary(btn){
+  dlSfx();hop();
+  const blob=new Blob([buildSummary()],{type:'text/markdown;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Claude Code研修_事前準備_完了報告.md';
+  document.body.appendChild(a);a.click();a.remove();
+  setStatus('ダウンロードしました。事務局へのメールに添付してください。',true);
+}
+function copySummary(btn){
+  const txt=buildSummary();
+  const done=()=>{dlSfx();setStatus('コピーしました。Slack・メールに貼り付けてください。',true);if(btn){const o=btn.textContent;btn.textContent='✓ コピー済み';setTimeout(()=>btn.textContent=o,1600);}};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));}
+  else fallbackCopy(txt,done);
+}
+function fallbackCopy(txt,done){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){setStatus('コピーに失敗しました。「中身を見る」から手動でコピーしてください。',false);}ta.remove();}
+function togglePreview(btn){const p=document.getElementById('sumPreview');const open=p.style.display==='none';p.style.display=open?'block':'none';if(open)p.textContent=buildSummary();tick();btn.textContent=open?'👁 とじる':'👁 中身を見る';}
+function setStatus(msg,ok){const s=document.getElementById('sumStatus');s.textContent=msg;s.className='status'+(ok?' ok':'');}
+
+/* ===== reset ===== */
+function resetAll(){try{localStorage.removeItem('ccprep_v1');}catch(e){}location.reload();}
+function askReset(){const m=document.getElementById('confirmReset');if(m){m.style.display='flex';navsfx();}}
+function closeReset(){const m=document.getElementById('confirmReset');if(m)m.style.display='none';}
+
+/* ===== persistence ===== */
+function saveState(){try{localStorage.setItem('ccprep_v1',JSON.stringify({person:state.person,company:state.company,tasks:state.tasks,checks:[...state.checks]}));}catch(e){}}
+function loadState(){
+  let s;try{s=JSON.parse(localStorage.getItem('ccprep_v1')||'null');}catch(e){return;}
+  if(!s)return;
+  state.person=s.person||'';state.company=s.company||'';state.tasks=s.tasks||'';
+  const pi=document.getElementById('person');if(pi)pi.value=state.person;
+  const ci=document.getElementById('company');if(ci)ci.value=state.company;
+  const validIds=new Set(allItems().map(it=>it.id));
+  state.checks=new Set((s.checks||[]).filter(id=>validIds.has(id)));
+  state.checks.forEach(id=>{
+    const cb=document.querySelector('[data-chk="'+id+'"]');if(cb)cb.checked=true;
+    const row=document.querySelector('.chk[data-row="'+id+'"]');if(row)row.classList.add('on');
+  });
+  const ta=document.querySelector('[data-tasks]');if(ta)ta.value=state.tasks;
+  updateProgress(true);
+  const had=!!(state.person||state.company||state.tasks||state.checks.size);
+  if(had){const rb=document.getElementById('resumeBar');if(rb)rb.style.display='flex';}
+}
+
+/* ===== wire up ===== */
+renderStep1();
+renderChecklist();
+document.getElementById('person').addEventListener('input',e=>{state.person=e.target.value;saveState();});
+document.getElementById('company').addEventListener('input',e=>{state.company=e.target.value;saveState();});
+document.querySelectorAll('.steps .s').forEach(s=>{s.tabIndex=0;s.setAttribute('role','button');
+  s.addEventListener('click',()=>go(+s.dataset.s));
+  s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(+s.dataset.s);}});});
+loadState();
+renderFormSlot();
+</script>
+</body>
+</html>
