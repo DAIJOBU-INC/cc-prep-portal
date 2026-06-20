@@ -116,7 +116,9 @@
   .chk input[type=checkbox]{margin-top:3px;width:19px;height:19px;accent-color:var(--orange);flex:0 0 auto;cursor:pointer;}
   .chk .meta{flex:1;min-width:0;}
   .chk .id{font-size:14px;font-weight:800;color:var(--ink);}
-  .opt-tag{display:inline-block;font-size:10px;font-weight:800;color:var(--cloudy);border:1px solid var(--line);border-radius:99px;padding:0 7px;margin-left:6px;vertical-align:middle;}
+  .sect-chip{display:inline-block;font-size:10.5px;font-weight:800;border-radius:99px;padding:1px 9px;margin-left:8px;vertical-align:middle;letter-spacing:.04em;}
+  .sect-chip.must{background:var(--crail);color:#fff;}
+  .sect-chip.opt{background:var(--orange-tint);color:var(--crail);border:1px solid #f0d9cd;}
   .chk.on .id{color:#226b43;}
   .chk .desc{font-size:12.5px;color:var(--gray);line-height:1.65;font-weight:500;margin-top:2px;}
   .chk .acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;align-items:center;}
@@ -274,7 +276,7 @@
   <div class="xp pcard">
     <span class="xp-label pixel">じゅんび度</span>
     <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
-    <span class="xp-num pixel" id="xpNum">0/9</span>
+    <span class="xp-num pixel" id="xpNum">0/5</span>
   </div>
 
   <!-- ===== STEP 1 知る ===== -->
@@ -301,7 +303,7 @@
   <!-- ===== STEP 2 そろえる ===== -->
   <section class="panel pcard" data-p="2">
     <h2>② そろえる — 当日までの準備チェック</h2>
-    <p class="lead">下のチェックを上から進めてください。チェックするほど「じゅんび度」が上がります。つまずいても当日サポートするので大丈夫です。</p>
+    <p class="lead">「<b>必須</b>」が終われば準備OKです。「<b>任意</b>」は入れられる方だけで大丈夫。つまずいても当日サポートするので、ご安心ください。</p>
 
     <label class="field">▶ お名前 ／ 会社名（任意・準備完了サマリーに入ります）</label>
     <div class="who-grid">
@@ -422,25 +424,26 @@ const HEARING_FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSdAGVNqjfySK12E
 
 /* チェックリスト。link:{url,label} があればボタン表示／pending:true は「リンクは確定後」表示 */
 const CHECK_GROUPS=[
-  {group:'A. ツールの準備（必須5 ＋ 任意1）',items:[
+  {group:'ツールの準備',kind:'must',items:[
     {id:'claude',label:'Claude Code をダウンロード',desc:'研修で使う主役のツールです。お使いのPC（Mac / Windows）に合わせて入れておきましょう。',link:{url:'https://docs.claude.com/en/docs/claude-code',label:'インストール手順'},hint:'手順は当日もサポートします。今うまく入らなくても大丈夫です。'},
     {id:'pro',label:'Claude の有料プランを契約',desc:'研修中にClaude Codeを動かすために必要です（Pro以上）。すでにご契約ならOK。',link:{url:'https://claude.ai/',label:'プランを見る'},hint:'会社で契約予定の場合は、事務局にその旨だけ伝えておいてください。'},
-    {id:'vscode',label:'VS Code をインストール',desc:'設定ファイルやコードを見るためのエディタです。普段使わない方も入れておくとスムーズ。',link:{url:'https://code.visualstudio.com/',label:'公式サイト'},hint:''},
-    {id:'typeless',label:'Typeless（音声入力）を準備',desc:'声で指示できると一気に楽になります。研修中に体験します。',link:{url:'https://www.typeless.com/',label:'公式サイト'},hint:'入れておくと当日スムーズです。声入力に慣れると一気に速くなります。'},
-    {id:'circleback',label:'Circleback（議事録）を準備',desc:'打ち合わせの自動議事録に使います。研修中に体験します。',link:{url:'https://circleback.ai/',label:'公式サイト'},hint:''},
+    {id:'vscode',label:'VS Code をインストール',desc:'設定ファイルやコードを見るためのエディタです。普段使わない方も入れておくとスムーズ。',link:{url:'https://code.visualstudio.com/',label:'公式サイト'},hint:''}
+  ]},
+  {group:'音声入力・議事録ツール',kind:'opt',items:[
+    {id:'typeless',label:'Typeless（音声入力）を準備',desc:'声で指示できると一気に楽になります。研修中に体験します。あると当日スムーズです。',link:{url:'https://www.typeless.com/',label:'公式サイト'},optional:true,hint:'声入力に慣れると一気に速くなります。なくても大丈夫です。'},
+    {id:'circleback',label:'Circleback（議事録）を準備',desc:'打ち合わせの自動議事録に使うツールです。研修中に体験します。',link:{url:'https://circleback.ai/',label:'公式サイト'},optional:true,hint:'なくても大丈夫です。'},
     {id:'voicevox',label:'VOICEVOX（音声通知）を準備',desc:'AIが声で話しかけてくれる音声合成ツール。とてもおすすめで本当は全員に入れてほしいのですが、社用PCだとインストールが難しい場合があるため任意にしています。入れられる方はぜひどうぞ。',link:{url:'https://voicevox.hiroshiba.jp/',label:'公式サイト'},optional:true,hint:'管理者権限がない・インストール制限のある社用PCでは、無理に入れなくてOKです。研修では講師のデモで体験できます。'}
   ]},
-  {group:'B. PC環境の確認（2点）',items:[
+  {group:'PC環境の確認',kind:'must',items:[
     {id:'os',label:'OSを最新（または1つ前）に更新',desc:'古いOSだとClaude Codeや関連ツールが正常に動かないことがあります（Mac / Windows どちらも）。',hint:'バージョンの調べ方が分からなければ、当日サポートします。'},
     {id:'mem',label:'メモリ16GB以上を確認',desc:'8GB未満だと動作が重く、せっかくの研修時間を活かしにくいことがあります。',hint:'「このMacについて」/「設定 > システム」から確認できます。'}
   ]},
-  {group:'C. 研修の中身の準備（2点）',items:[
-    {id:'tasks',label:'研修で扱いたい業務を3〜5個 決める',desc:'普段の仕事で「これをAIに任せたい・楽にしたい」を書き出してください。当日この業務で実際に試します。',input:true,hint:'例：メール返信／議事録の要約／提案書づくり／リサーチ／データ集計 など'},
-    {id:'sample',label:'機密を含まないサンプル資料を用意',desc:'当日その場で試すための、社外秘でない資料を1〜2点ご用意ください。',hint:'顧客名・金額・個人情報などは伏せた、または架空のものでOKです。'}
+  {group:'会社の紹介資料',kind:'opt',items:[
+    {id:'sample',label:'会社HP・営業資料・デック等を用意',desc:'会社HP・営業資料・カンパニーデックなどがあれば、事前にお手元にご用意ください。当日、Claude Code に自社の強みや事業概要を教え込むのに使うと研修がスムーズになります。なくても大丈夫です。',optional:true,hint:'社外秘を含まない、会社紹介に使えるものでOK。URL・PDF・スライドなど形式は問いません。'}
   ]}
 ];
 
-const state={person:'',company:'',tasks:'',checks:new Set()};
+const state={person:'',company:'',checks:new Set()};
 function allItems(){return CHECK_GROUPS.reduce((a,g)=>a.concat(g.items),[]);}
 function requiredItems(){return allItems().filter(it=>!it.optional);}
 function totalCount(){return requiredItems().length;}
@@ -460,17 +463,16 @@ function renderChecklist(){
   const area=document.getElementById('checkArea');
   let h='';
   CHECK_GROUPS.forEach(g=>{
-    h+='<div class="sect-title">'+esc(g.group)+'</div>';
+    h+='<div class="sect-title">'+esc(g.group)+' <span class="sect-chip '+g.kind+'">'+(g.kind==='must'?'必須':'任意')+'</span></div>';
     g.items.forEach(it=>{
       h+='<div class="chk" data-row="'+it.id+'"><input type="checkbox" data-chk="'+it.id+'" aria-label="'+esc(it.label)+'">'+
-        '<div class="meta"><span class="id">'+esc(it.label)+(it.optional?' <span class="opt-tag">任意</span>':'')+'</span><div class="desc">'+esc(it.desc)+'</div>';
+        '<div class="meta"><span class="id">'+esc(it.label)+'</span><div class="desc">'+esc(it.desc)+'</div>';
       h+='<div class="acts">';
       if(it.link){h+='<a class="lk" href="'+it.link.url+'" target="_blank" rel="noopener">🔗 '+esc(it.link.label)+'</a>';}
       else if(it.pending){h+='<span class="lk pending">🔗 リンクは確定後に差し込み</span>';}
       if(it.hint){h+='<button class="hintbtn" data-hint="'+it.id+'">つまずいたら ▾</button>';}
       h+='</div>';
       if(it.hint){h+='<div class="hint-body" data-hintbody="'+it.id+'">'+esc(it.hint)+'</div>';}
-      if(it.input){h+='<textarea data-tasks rows="3" placeholder="1. 　／　2. 　／　3. （3〜5個）"></textarea>';}
       h+='</div></div>';
     });
   });
@@ -485,8 +487,6 @@ function renderChecklist(){
     const body=document.querySelector('[data-hintbody="'+b.dataset.hint+'"]');
     const open=body.classList.toggle('open');b.textContent=open?'つまずいたら ▴':'つまずいたら ▾';tick();
   }));
-  const ta=area.querySelector('[data-tasks]');
-  if(ta)ta.addEventListener('input',e=>{state.tasks=e.target.value;saveState();});
 }
 
 /* ===== progress ===== */
@@ -545,12 +545,11 @@ function buildSummary(){
   let md='# Claude Code研修 事前準備 完了報告\n\n';
   md+='- お名前：'+(state.person.trim()||'（未記入）')+'\n';
   md+='- 会社名：'+(state.company.trim()||'（未記入）')+'\n';
-  md+='- じゅんび度：'+doneRequired()+'／'+total+' 完了\n';
+  md+='- じゅんび度（必須）：'+doneRequired()+'／'+total+' 完了\n';
   CHECK_GROUPS.forEach(g=>{
-    md+='\n## '+g.group+'\n';
-    g.items.forEach(it=>{md+='- ['+(state.checks.has(it.id)?'x':' ')+'] '+it.label+(it.optional?'（任意）':'')+'\n';});
+    md+='\n## '+g.group+'（'+(g.kind==='must'?'必須':'任意')+'）\n';
+    g.items.forEach(it=>{md+='- ['+(state.checks.has(it.id)?'x':' ')+'] '+it.label+'\n';});
   });
-  md+='\n## 研修で扱いたい業務（3〜5個）\n'+(state.tasks.trim()||'（未記入）')+'\n';
   return md;
 }
 function downloadSummary(btn){
@@ -576,11 +575,11 @@ function askReset(){const m=document.getElementById('confirmReset');if(m){m.styl
 function closeReset(){const m=document.getElementById('confirmReset');if(m)m.style.display='none';}
 
 /* ===== persistence ===== */
-function saveState(){try{localStorage.setItem('ccprep_v1',JSON.stringify({person:state.person,company:state.company,tasks:state.tasks,checks:[...state.checks]}));}catch(e){}}
+function saveState(){try{localStorage.setItem('ccprep_v1',JSON.stringify({person:state.person,company:state.company,checks:[...state.checks]}));}catch(e){}}
 function loadState(){
   let s;try{s=JSON.parse(localStorage.getItem('ccprep_v1')||'null');}catch(e){return;}
   if(!s)return;
-  state.person=s.person||'';state.company=s.company||'';state.tasks=s.tasks||'';
+  state.person=s.person||'';state.company=s.company||'';
   const pi=document.getElementById('person');if(pi)pi.value=state.person;
   const ci=document.getElementById('company');if(ci)ci.value=state.company;
   const validIds=new Set(allItems().map(it=>it.id));
@@ -589,9 +588,8 @@ function loadState(){
     const cb=document.querySelector('[data-chk="'+id+'"]');if(cb)cb.checked=true;
     const row=document.querySelector('.chk[data-row="'+id+'"]');if(row)row.classList.add('on');
   });
-  const ta=document.querySelector('[data-tasks]');if(ta)ta.value=state.tasks;
   updateProgress(true);
-  const had=!!(state.person||state.company||state.tasks||state.checks.size);
+  const had=!!(state.person||state.company||state.checks.size);
   if(had){const rb=document.getElementById('resumeBar');if(rb)rb.style.display='flex';}
 }
 
@@ -604,6 +602,7 @@ document.querySelectorAll('.steps .s').forEach(s=>{s.tabIndex=0;s.setAttribute('
   s.addEventListener('click',()=>go(+s.dataset.s));
   s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(+s.dataset.s);}});});
 loadState();
+updateProgress(true);
 renderFormSlot();
 </script>
 </body>
