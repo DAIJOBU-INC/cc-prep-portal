@@ -307,7 +307,7 @@
     <button class="mute" id="mute" onclick="toggleMute(this)" title="効果音 ON/OFF">🔊</button>
   </header>
 
-  <div class="banner how"><b>このページの使い方</b>：① <b>知る</b>（研修の流れをサッと確認）→ ② <b>そろえる</b>（当日までの準備をチェック）→ ③ <b>出す</b>（準備完了を事務局へ送る）。進み具合は自動で保存されます。</div>
+  <div class="banner how"><b>このページの使い方</b>：① <b>知る</b>（研修の流れをサッと確認）→ ② <b>そろえる</b>（当日までの準備をチェック）→ ③ <b>出す</b>（事前ヒアリングに答える）。進み具合は自動で保存されます。</div>
   <div class="banner notice">本ページは <b>DAIJOBU株式会社</b> が提供する Claude Code 研修の<b>受講者向け</b>です。関係者以外へのURL共有・再配布はご遠慮ください。</div>
   <div id="resumeBar" class="banner resume" style="display:none"><span><b>続きから再開</b>：前回の入力とチェックを復元しました。タブの<b>✓</b>で完了済みが分かります。</span><span class="resume-btns"><button onclick="document.getElementById('resumeBar').style.display='none'">閉じる</button><button onclick="askReset()">最初から</button></span></div>
 
@@ -348,12 +348,6 @@
     <h2>② そろえる — 当日までの準備チェック</h2>
     <p class="lead">「<b>必須</b>」が終われば準備OKです。「<b>任意</b>」は入れられる方だけで大丈夫。つまずいても当日サポートするので、ご安心ください。</p>
 
-    <label class="field">▶ お名前 ／ 会社名（任意・準備完了サマリーに入ります）</label>
-    <div class="who-grid">
-      <input type="text" id="person" placeholder="お名前（例：山中）">
-      <input type="text" id="company" placeholder="会社名（例：DAIJOBU株式会社）">
-    </div>
-
     <div id="checkArea"></div>
 
     <div class="nav"><button class="btn" onclick="go(1)">◀ もどる</button><button class="btn primary" onclick="go(3)">③ 出すへ ▶</button></div>
@@ -361,31 +355,20 @@
 
   <!-- ===== STEP 3 出す ===== -->
   <section class="panel pcard" data-p="3">
-    <h2>③ 出す — 準備できたことを伝える</h2>
-    <p class="lead">準備が終わったら、事前ヒアリングへの回答と「準備完了サマリー」を事務局・講師へ送ってください。</p>
+    <h2>③ 出す — 事前ヒアリングに答える</h2>
+    <p class="lead">準備ができたら、最後に事前ヒアリングに答えて完了です。</p>
 
     <div class="cleared" id="cleared">
       <span class="badge-big pixel">★ じゅんび ALL CLEAR ★</span>
       <h3>準備おつかれさまでした！</h3>
-      <p id="clearedSub">あとはサマリーを送れば、当日は手ぶらでOKです。</p>
+      <p id="clearedSub">あとは事前ヒアリングに答えれば、当日は手ぶらでOKです。</p>
     </div>
 
-    <div class="sect-title">1. 事前ヒアリングに答える</div>
     <div class="formbox">
       <div class="oh">事前ヒアリングフォーム</div>
       研修をあなたの業務に合わせるための、5分ほどのアンケートです。開講7日前までにご回答ください。
       <div id="formLinkSlot"></div>
     </div>
-
-    <div class="sect-title">2. 準備完了サマリーを送る</div>
-    <p class="lead" style="margin-bottom:10px">チェック状況と「扱いたい業務」をまとめます。ダウンロードかコピーして、事務局へのSlack・メールに貼ってください。</p>
-    <div class="summary-actions">
-      <button class="btn primary" onclick="downloadSummary(this)">⬇ サマリーをダウンロード</button>
-      <button class="btn" onclick="copySummary(this)">📋 コピーする</button>
-      <button class="btn" onclick="togglePreview(this)">👁 中身を見る</button>
-    </div>
-    <div class="status" id="sumStatus"></div>
-    <div class="preview" id="sumPreview" style="display:none"></div>
 
     <div class="nav"><button class="btn" onclick="go(2)">◀ もどる</button><span></span></div>
   </section>
@@ -547,11 +530,11 @@ function updateProgress(silent){
   const sub=document.getElementById('clearedSub');
   if(complete){
     cleared.classList.add('show');
-    if(sub)sub.textContent='あなたの「扱いたい業務」も受け取りました。あとはサマリーを送れば当日は手ぶらでOKです。';
+    if(sub)sub.textContent='あとは事前ヒアリングに答えれば、当日は手ぶらでOKです。';
     if(silent){setMascot('happy');}
     else if(!wasComplete){
       setMascot('happy');hop();confetti();showToast('★ じゅんび ALL CLEAR！');maxSfx();
-      say('ぜんぶ準備OK！おつかれさまでした🎉 最後に「準備完了サマリー」を事務局へ送りましょう');
+      say('ぜんぶ準備OK！おつかれさまでした🎉 あとは事前ヒアリングに答えるだけです');
     }
   }else{
     cleared.classList.remove('show');setMascot('typing');
@@ -584,35 +567,6 @@ function renderFormSlot(){
   if(HEARING_FORM_URL){slot.innerHTML='<a class="lk" href="'+HEARING_FORM_URL+'" target="_blank" rel="noopener">🔗 ヒアリングフォームを開く</a>';}
   else{slot.innerHTML='<div style="margin-top:10px;font-size:12px;color:var(--cloudy)">※ フォームのリンクは事務局からの案内メールに記載しています。</div>';}
 }
-function buildSummary(){
-  const total=totalCount();
-  let md='# Claude Code研修 事前準備 完了報告\n\n';
-  md+='- お名前：'+(state.person.trim()||'（未記入）')+'\n';
-  md+='- 会社名：'+(state.company.trim()||'（未記入）')+'\n';
-  md+='- じゅんび度（必須）：'+doneRequired()+'／'+total+' 完了\n';
-  CHECK_GROUPS.forEach(g=>{
-    md+='\n## '+g.group+'（'+(g.kind==='must'?'必須':'任意')+'）\n';
-    g.items.forEach(it=>{md+='- ['+(state.checks.has(it.id)?'x':' ')+'] '+it.label+'\n';});
-  });
-  return md;
-}
-function downloadSummary(btn){
-  dlSfx();hop();
-  const blob=new Blob([buildSummary()],{type:'text/markdown;charset=utf-8'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Claude Code研修_事前準備_完了報告.md';
-  document.body.appendChild(a);a.click();a.remove();
-  setStatus('ダウンロードしました。事務局へのメールに添付してください。',true);
-}
-function copySummary(btn){
-  const txt=buildSummary();
-  const done=()=>{dlSfx();setStatus('コピーしました。Slack・メールに貼り付けてください。',true);if(btn){const o=btn.textContent;btn.textContent='✓ コピー済み';setTimeout(()=>btn.textContent=o,1600);}};
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));}
-  else fallbackCopy(txt,done);
-}
-function fallbackCopy(txt,done){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){setStatus('コピーに失敗しました。「中身を見る」から手動でコピーしてください。',false);}ta.remove();}
-function togglePreview(btn){const p=document.getElementById('sumPreview');const open=p.style.display==='none';p.style.display=open?'block':'none';if(open)p.textContent=buildSummary();tick();btn.textContent=open?'👁 とじる':'👁 中身を見る';}
-function setStatus(msg,ok){const s=document.getElementById('sumStatus');s.textContent=msg;s.className='status'+(ok?' ok':'');}
-
 /* ===== reset ===== */
 function resetAll(){try{localStorage.removeItem('ccprep_v1');}catch(e){}location.reload();}
 function askReset(){const m=document.getElementById('confirmReset');if(m){m.style.display='flex';navsfx();}}
@@ -640,8 +594,6 @@ function loadState(){
 /* ===== wire up ===== */
 renderStep1();
 renderChecklist();
-document.getElementById('person').addEventListener('input',e=>{state.person=e.target.value;saveState();});
-document.getElementById('company').addEventListener('input',e=>{state.company=e.target.value;saveState();});
 document.querySelectorAll('.steps .s').forEach(s=>{s.tabIndex=0;s.setAttribute('role','button');
   s.addEventListener('click',()=>go(+s.dataset.s));
   s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(+s.dataset.s);}});});
